@@ -545,7 +545,7 @@ def org_fit_scores():
     return out
 
 
-def uncovered(boards):
+def uncovered(boards, skipped=()):
     """Band-A companies the sweep cannot see: no `ok` row in ats_slugs.tsv.
 
     Every other channel samples; the sweep is the only one that enumerates, so a band-A employer
@@ -555,11 +555,12 @@ def uncovered(boards):
     removes it from this list for good.
     """
     covered = {vs for vs, _, _ in boards}
+    skipped = set(skipped)          # registered boards left unread by decision (WORKDAY_READS)
     rows = []
     for p in (ROOT / "organizations" / "companies").glob("*.md"):
         t = p.read_text(encoding="utf-8", errors="replace")
         band = re.search(r"^domain_band:\s*(\S+)", t, re.M)
-        if not band or band.group(1) != "A" or p.stem in covered:
+        if not band or band.group(1) != "A" or p.stem in covered or p.stem in skipped:
             continue
         fit = re.search(r"^domain_fit:\s*(\d+)", t, re.M)
         mf = re.search(r"^method_fit:\s*(\d+)", t, re.M)
@@ -572,6 +573,10 @@ def uncovered(boards):
     print("domain\tmethod\torg\tcareers url")
     for fit, mf, slug, url in rows:
         print(f"{fit}\t{mf}\t{slug}\t{url}")
+    if skipped:
+        print(f"\n# not listed: {len(skipped)} Workday board(s) registered but skipped by decision "
+              f"(no automated Workday reads since 2026-11-25; do not re-check or re-register them): "
+              f"{', '.join(sorted(skipped))}")
 
 
 def main():
@@ -600,7 +605,7 @@ def main():
         print(f"# {len(workday_off)} Workday board(s) not read (no automated Workday reads since "
               f"2026-11-25): {', '.join(workday_off)}")
     if "--uncovered" in argv:
-        uncovered(boards)
+        uncovered(boards, workday_off)
         return
 
     known = tracked_index()

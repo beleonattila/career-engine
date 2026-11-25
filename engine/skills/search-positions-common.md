@@ -391,7 +391,7 @@ print(sorted(set(RX.findall(h)))[:6])
 EOF
 ```
 
-Add a Workday tenant to `[workday]`, an Oracle ORC host to `[oracle]`, or a Workable account to
+Add an Oracle ORC host to `[oracle]` or a Workable account to
 `[workable]`, in the selected pack's `ats_seeds.toml` (`engine/packs/<pack>/`), whenever you
 discover one by hand. `ats_discover.py` seeds them straight into `user/workspace/cache/ats_slugs.tsv`,
 so an entry needs **no** `user/workspace/organizations/companies/` file (DTU is a university, not a
