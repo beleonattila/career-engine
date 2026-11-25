@@ -9,8 +9,9 @@
 # never add a row you have not actually seen return jobs. Site names are case-sensitive and are
 # often tenant-prefixed ("GSKCareers"), which is not derivable from the company name -- so this
 # map is grown by hand, and each addition permanently widens sweep coverage.
+# Not read automatically since 2026-11-25 (Cloudflare bot checks; terms). Kept as the record of tenants.
 [workday]
-gsk = { tenant = "gsk", site = "GSKCareers", wd = 5 }
+gsk ={ tenant = "gsk", site = "GSKCareers", wd = 5 }
 amgen = { tenant = "amgen", site = "Careers", wd = 1 }
 zealand-pharma = { tenant = "zealandpharma", site = "External", wd = 3 }
 astrazeneca = { tenant = "astrazeneca", site = "Careers", wd = 3 }

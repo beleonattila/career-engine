@@ -229,6 +229,9 @@ def check_generic(lead):
     if is_board_url(url):
         return dict(lead, verdict="UNRESOLVED", code="", final=url,
                     why="url is a board/search root, not a single posting")
+    if "myworkdayjobs.com" in url.lower():     # decision 2026-11-25: no automated Workday reads
+        return dict(lead, verdict="UNVERIFIED", code="", final=url,
+                    why="Workday: not fetched (no automated reads since 2026-11-25); check in a real browser")
 
     code, final, body = fetch(url)
 

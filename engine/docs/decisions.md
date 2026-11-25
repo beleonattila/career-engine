@@ -213,6 +213,16 @@ Cases behind the rest of Group 0:
   published in April — a periodic re-sync, not a new posting.
 - **Oracle ORC** is how DTU is covered.
 
+### Workday reads stopped (2026-11-25)
+
+**Decision:** no automated reads of Workday sites, by any script or agent. Workday roles come from job alerts, the user's pasted ad text, and WebSearch snippets.
+
+**Why:** Workday's career sites sit behind Cloudflare bot checks (`cf-mitigated: challenge`). The sweep's pacing and retries did not clear them, and a four-minute pause did not either. Retrying a bot check is pushing past it. A third-party tracker quotes a Workday terms clause that bans automated collection (unverified; Workday's own page was not found).
+
+**Effect:** `ats_sweep.py` skips the Workday boards (`WORKDAY_READS = False`); `link_check.py` marks Workday leads UNVERIFIED without fetching; `/cv` no longer queries the Workday API; `AGENTS.md` and `search-positions-common.md` say the same. Reversing this needs a new decision.
+
+**Coverage lost:** the six Workday boards that read in the last sweep (Sanofi, AstraZeneca, Novartis, Bavarian Nordic, AGC Biologics, Zealand Pharma), about 3,800 postings, are no longer swept. Cover them through alerts and forwarded text.
+
 ### Method lane: find build seats through employers, not titles (2026-10-01)
 
 *Rule: search-positions-skill.md §Method lane; terms in the user's search_terms.toml `[sweep.method]`.*

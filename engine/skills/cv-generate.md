@@ -56,9 +56,9 @@ Verify these exist. Stop and report if any are missing.
 Before doing any work, confirm the posting is still applyable.
 
 1. Check the profile's `url`. Verify it opens and shows the posting:
-   - **Workday host** (`*.myworkdayjobs.com`): query the ATS JSON
-     (`POST /wday/cxs/{tenant}/{site}/jobs` with the role title as `searchText`) — if the
-     req isn't returned, it's been removed.
+   - **Workday host** (`*.myworkdayjobs.com`): do **not** fetch it. No automated Workday reads since
+     2026-11-25 (AGENTS.md). Ask the user to confirm the req is open in their own browser, or to paste
+     the posting, and record the outcome as usual.
    - Otherwise: open it in the desktop app's **built-in browser pane**, signed in to LinkedIn
      (`engine/docs/LINK_HEALTH.md` §Browser pass says what live and dead look like). An
      automated-fetch refusal (404/ECONNREFUSED) is *unverified, not dead* — don't trust WebFetch

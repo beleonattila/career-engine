@@ -69,7 +69,7 @@ before 2026-07-29; DTU coverage is now free and complete rather than a budget ca
 
 Confirmed working slugs: `generatebiomedicines`, `isomorphiclabs`, `xairatherapeutics`,
 `valencelabs`, `profluent` (Greenhouse) · `chaidiscovery`, `latentlabs` (Ashby) ·
-`gsk`/`GSKCareers`, `amgen`/`Careers` (Workday) ·
+`gsk`/`GSKCareers`, `amgen`/`Careers` (Workday; not read since 2026-11-25) ·
 `efzu.fa.em2.oraclecloud.com`/`CX_2001` = **DTU** (Oracle ORC).
 
 ---

@@ -362,8 +362,7 @@ Columns: `tier` · `age_d` · `published` · `org` · `domain` (the employer's `
   **failed**. A failed or empty board is not a board with no roles — say so in the run report.
   A board that halves between runs is a paging regression, not an employer that stopped hiring.
 
-**The sweep enumerates; it does not sample.** Workday and SmartRecruiters are paged in full
-(Workday's `searchText` is fuzzy relevance ranking, not a keyword filter).
+**The sweep enumerates; it does not sample.** SmartRecruiters is paged in full. Workday is not read automatically (since 2026-11-25; AGENTS.md).
 
 Boards without a working endpoint (mostly big pharma and Danish biotech whose tenant+site cannot
 be guessed) are *not* covered by the sweep and still need a manual/WebSearch check. To extend
@@ -409,7 +408,7 @@ every aggregator; apply **no age filter** here.
 | Greenhouse | `https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true` | `first_published` |
 | Ashby | `https://api.ashbyhq.com/posting-api/job-board/{slug}` | `publishedAt` |
 | Lever | `https://api.lever.co/v0/postings/{slug}?mode=json` | `createdAt` |
-| Workday | `POST https://{tenant}.wdN.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` body `{"searchText":"","limit":20,"offset":N}` | `postedOn` |
+| Workday (reference only; not read since 2026-11-25) | `POST https://{tenant}.wdN.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs` body `{"searchText":"","limit":20,"offset":N}` | `postedOn` |
 | SmartRecruiters | `https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100&offset=N` | `releasedDate` |
 | Workable | `https://apply.workable.com/api/v1/widget/accounts/{slug}?details=true` | `published_on` |
 | Recruitee | `https://{slug}.recruitee.com/api/offers/` | `published_at` |
@@ -429,7 +428,7 @@ every aggregator; apply **no age filter** here.
   which reads the tenant's own `recruitingCESites` resource, picks the `ORA_ACTIVE` site, and
   prints the line to paste into `[oracle]` in the pack's `ats_seeds.toml`.
 
-- **Workday: leave `searchText` empty and page on `offset`.** `limit` is hard-capped at 20 (25 →
+- **Workday (reference only; not read since 2026-11-25): leave `searchText` empty and page on `offset`.** `limit` is hard-capped at 20 (25 →
   HTTP 400) and the first page's `total` is the board size — page until `offset >= total`, never
   stop on a short page (Workday returns short intermediate pages). Never filter server-side.
 - **Trust `first_published`, never `updated_at`** — a periodic re-sync bumps `updated_at` without

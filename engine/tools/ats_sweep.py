@@ -28,7 +28,10 @@ import concurrent.futures as cf
 import datetime as dt
 import json
 import re
+import ssl
 import sys
+import threading
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -44,6 +47,17 @@ TIMEOUT = 15
 # Workday caps `limit` at 20 (25 -> HTTP 400), so a full board is paged. Amgen, the largest
 # board in the cache, is 1716 requisitions = 86 pages. 200 is a runaway guard, not a budget.
 WORKDAY_MAX_PAGES = 200
+# Decision 2026-11-25: no automated reads of Workday. Its sites sit behind Cloudflare bot checks and
+# the terms reportedly bar automated collection. Only a new decision (see AGENTS.md) turns this on.
+WORKDAY_READS = False
+# Workday's sites sit behind Cloudflare. Automated traffic gets a bot challenge (HTTP 429 or 403
+# with the header cf-mitigated: challenge). A challenge is never retried: the board stops there.
+# Every Workday request goes through workday_gate(), which spaces them out across all boards.
+# Other transient errors (429, 5xx) are retried with backoff. Permanent errors (400, 403, 404,
+# a bad certificate) fail at once.
+WORKDAY_MIN_INTERVAL = 0.7                        # seconds between Workday requests, all boards (2.0 gave the same failures, 18 min)
+RETRY_STATUS = {429, 500, 502, 503, 504}
+RETRY_DELAYS = (2, 4, 8, 16, 32, 60)             # seconds between attempts; seven attempts in all
 # "Generic title at a good-fit employer" (tier T2?) only carries information when the employer
 # is small enough that its whole board is about one thing. See the T2? block in main().
 T2Q_MAX_BOARD = 100
@@ -192,14 +206,46 @@ def in_scope(loc, strict, loose):
     return bool(loose.search(loc))          # 'Remote' with nothing else named: keep, unknown
 
 
-def fetch(url, post=None):
+class BotChallenge(Exception):
+    """Cloudflare served a bot challenge. Retrying would only repeat the attempt, so it is not retried."""
+
+
+def fetch(url, post=None, gated=False):
     data = json.dumps(post).encode() if post else None
     hdrs = {"User-Agent": UA, "Accept": "application/json"}
     if post:
         hdrs["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=hdrs)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    for delay in (*RETRY_DELAYS, None):          # the last attempt has no delay: give up on failure
+        if gated:
+            workday_gate()                       # retries queue behind the gate as well
+        req = urllib.request.Request(url, data=data, headers=hdrs)
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as e:      # a subclass of URLError, so it must come first
+            if e.headers.get("cf-mitigated") == "challenge":
+                raise BotChallenge(url) from None  # a bot check: stop here, do not push through it
+            if e.code not in RETRY_STATUS or delay is None:
+                raise
+            hint = e.headers.get("Retry-After", "")
+            time.sleep(min(float(hint), 60) if hint.isdigit() else delay)
+        except (urllib.error.URLError, TimeoutError) as e:
+            if delay is None or isinstance(getattr(e, "reason", None), ssl.SSLError):
+                raise                            # a bad certificate will not fix itself
+            time.sleep(delay)
+
+
+_workday_lock = threading.Lock()
+_workday_next = [0.0]                            # monotonic time at which the next slot opens
+
+
+def workday_gate():
+    """Reserve the next Workday request slot, so requests from all boards stay WORKDAY_MIN_INTERVAL apart."""
+    with _workday_lock:
+        now = time.monotonic()
+        start = max(now, _workday_next[0])
+        _workday_next[0] = start + WORKDAY_MIN_INTERVAL
+    time.sleep(start - now)
 
 
 def iso(v):
@@ -296,6 +342,8 @@ def pull(vault_slug, ats, ats_slug, want_body=True):
                             iso(j.get("published_at")), j.get("careers_url", ""),
                             unhtml(j.get("description"))))
         elif ats == "workday":
+            if not WORKDAY_READS:                  # decision 2026-11-25: never read Workday automatically
+                return [], f"{vault_slug} (workday): not read, no automated Workday reads since 2026-11-25"
             # "tenant/site/wdN" -- the wd number is part of the host and is not derivable,
             # so it is stored per tenant rather than guessed.
             #
@@ -319,7 +367,7 @@ def pull(vault_slug, ats, ats_slug, want_body=True):
             off, total_n, short = 0, None, 0
             for _ in range(WORKDAY_MAX_PAGES):
                 d = fetch(f"{host}/wday/cxs/{tenant}/{site}/jobs",
-                          post={"searchText": "", "limit": 20, "offset": off})
+                          post={"searchText": "", "limit": 20, "offset": off}, gated=True)
                 if total_n is None:
                     total_n = d.get("total") or 0
                 page = d.get("jobPostings") or []
@@ -540,11 +588,17 @@ def main():
     if not CACHE.exists():
         sys.exit(f"No {CACHE.name}. Run:  python engine/tools/ats_discover.py")
 
-    boards = []
+    boards, workday_off = [], []
     for line in CACHE.read_text(encoding="utf-8").splitlines()[1:]:
         p = line.rstrip("\n").split("\t")
         if len(p) >= 5 and p[1] and p[4] == "ok":
+            if p[1] == "workday" and not WORKDAY_READS:
+                workday_off.append(p[0])           # not read: see WORKDAY_READS
+                continue
             boards.append((p[0], p[1], p[2]))
+    if workday_off:
+        print(f"# {len(workday_off)} Workday board(s) not read (no automated Workday reads since "
+              f"2026-11-25): {', '.join(workday_off)}")
     if "--uncovered" in argv:
         uncovered(boards)
         return

@@ -156,8 +156,11 @@ before generating; `python engine/tools/link_check.py --apply` re-validates ever
 - **HTTP 200 is not proof a posting is live.** LinkedIn's `ad-library/job/detail/<id>` returns 200
   for expired jobs: check LinkedIn against the canonical `linkedin.com/jobs/view/<id>` page and
   store *that* form in `url:`.
-- Workday (`*.myworkdayjobs.com`): `POST /wday/cxs/{tenant}/{site}/jobs` with
-  `{"searchText":"…","limit":20}` authoritatively lists live postings without a browser.
+- Workday (`*.myworkdayjobs.com`): **no automated reads since 2026-11-25.** Its sites sit behind
+  Cloudflare bot checks, and the terms reportedly bar automated collection. Never fetch a Workday
+  page, API or sitemap, including vanity career-site URLs that redirect there. Work from the text the
+  user pastes or forwards, or from WebSearch snippets. `link_check.py` marks these UNVERIFIED without
+  fetching (`engine/docs/decisions.md` §Workday reads stopped).
 - Mark a position `expired` **only** if its `deadline` is strictly before today **or** the posting
   is confirmed removed — never on the deadline day itself.
 - **Exception — age retirement. A decision, not a bug: never revert it.** `expire_sweep.py` retires
