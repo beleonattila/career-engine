@@ -241,6 +241,12 @@ not a filter).
 SOURCE: {exact URL of the job ad}
 POSTED: {YYYY-MM-DD — the posting's OWN publish date, or `unknown`}
 FOUND: {YYYY-MM-DD}
+ADDED_BY: user   ← ONLY when the user named this posting (a manual add); else omit the line
+
+> **A posting the user names is collected even when a gate would skip it.** Answer every gate
+> truthfully, mark a would-skip gate `(user-named add: collected by request)`, and write
+> `ADDED_BY: user`. `/inbox` then scores it and keeps it on the dashboard whatever its scores
+> (`engine/docs/decisions.md` §User-added leads). Gate 0 facts still stop it: closed, expired, removed.
 
 Title: {job_title}
 Org: {organisation_name}

@@ -65,6 +65,12 @@ collectors are merged. Copy it into the profile's frontmatter, translating the n
 A file with **no** `TRACK:` header is a legacy collection or a manual drop: write
 `track: career` (`engine/docs/decisions.md` §Two tracks).
 
+**User-added leads stay visible.** Write `user_added: true` into the profile when the file is a
+manual drop (no `TRACK:` header) or carries `ADDED_BY: user` (a search told to add a named
+posting). Score it exactly as usual — the flag changes no score. The dashboard then shows it while
+it is alive, whatever its scores (`engine/docs/decisions.md` §User-added leads). On a merge, never
+remove an existing `user_added: true`.
+
 **`track` is provenance, not a verdict.** It must never influence any score. A skill-track record
 can still score high on direction: the searches overlap, and career wins collisions.
 
@@ -631,6 +637,7 @@ method_fit: [0–100]          # is this the work I want — does the seat build
 skill_match: [0–100]         # can I do it — evidenced tools/methods only
 level_fit: [realistic | reach | below]   # badge; scores nothing. Postdoc ⇒ always reach
 track: [career | employability]          # provenance: which search found it. Never a verdict
+user_added: true             # ONLY for a manual drop or an ADDED_BY: user file; else omit the line
 scoring: v3
 url: [url]                   # LinkedIn ⇒ store the canonical https://www.linkedin.com/jobs/view/<id>
 url_status: unchecked        # working | unverified | unresolved | dead | unchecked

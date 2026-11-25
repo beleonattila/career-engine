@@ -223,6 +223,15 @@ Cases behind the rest of Group 0:
 
 **Coverage lost:** the six Workday boards that read in the last sweep (Sanofi, AstraZeneca, Novartis, Bavarian Nordic, AGC Biologics, Zealand Pharma), about 3,800 postings, are no longer swept. Cover them through alerts and forwarded text.
 
+### User-added leads (2026-11-25)
+
+**Decision:** a lead the user adds by name stays on the dashboard while it is alive, whatever its
+scores. Trigger: a manual drop (no `TRACK:` header) or `ADDED_BY: user` in the collected file.
+`/inbox` writes `user_added: true`; `dashboard.py` `_shown()` lets it past `min_score_shown`.
+**Why:** three AGC Biologics roles the user asked for vanished from view — two technician roles
+scored 2/5/8 and 2/5/10. Asking for a lead is the user saying they want to see it.
+**Not changed:** scores, and retirement — an expired or age-retired lead still leaves the dashboard.
+
 ### Method lane: find build seats through employers, not titles (2026-10-01)
 
 *Rule: search-positions-skill.md §Method lane; terms in the user's search_terms.toml `[sweep.method]`.*

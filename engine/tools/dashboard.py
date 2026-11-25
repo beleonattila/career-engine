@@ -118,6 +118,9 @@ def load(globpat, kind):
             # direction search, because it was the only one that existed. Provenance never
             # affects a score; it only decides which tab a position appears on.
             "track": (fm.get("track") or "career").lower(),
+            # The user asked for this lead by name (manual drop, or a search told to add it).
+            # Shown whatever its scores -- see _shown().
+            "user_added": str(fm.get("user_added") or "").lower() == "true",
             "tier": fm.get("prestige_tier") or "",
             "lead_status": fm.get("status") or "",
             "deadline": fm.get("deadline") or "",
@@ -316,10 +319,11 @@ def _shown(r):
     "I don't want this kind of work" and "I can't do it" to be true all at once.
     Stamped onto every record below so the statistics, tab counts, tables, home page and
     plan deadlines cannot drift apart — they all read this one flag.
+    A lead the user added by name (`user_added: true`) shows while alive, whatever its scores.
     """
     if r["category"] in ("company", "group"):
         return True
-    return _alive(r) and _best(r) >= MIN_SCORE_SHOWN
+    return _alive(r) and (_best(r) >= MIN_SCORE_SHOWN or r["user_added"])
 
 for r in records:
     r["shown"] = _shown(r)
@@ -331,7 +335,7 @@ by_cat = {c: sum(1 for r in records if r["category"] == c and r["shown"])
 # kept on disk, hidden from view: still-live leads under the bar on ALL THREE scores
 hidden_low = sum(1 for r in records
                  if r["category"] in ("position", "phd") and _alive(r)
-                 and _best(r) < MIN_SCORE_SHOWN)
+                 and _best(r) < MIN_SCORE_SHOWN and not r["user_added"])
 # a record with no domain_fit or skill_match is a hole in the tables (a blank cell is not zero)
 unscored = sum(1 for r in records if r["domain"] < 0 or r["skill"] < 0)
 # Shown-filtered, like every other tile. It was not, until 2026-08-29: it counted every record
