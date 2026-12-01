@@ -28,6 +28,13 @@ Two failure modes, both invisible to a naive check:
    automated fetch of a careers board** — that conclusion always needs a browser, exactly as a
    404 does. Modern ATS hosts (Emply, Teamtailor, Greenhouse embeds) are all prone to this.
 
+**Not only careers boards.** The same failure hits any script-rendered page: on 2026-11-11 a fetch of
+a competition's official site returned only its title. It was noted and not opened in a browser, so
+the full schedule on that page (targets released a month before, upload closing on the date recorded
+as "register by") was never read and the entry window was missed (`engine/docs/decisions.md`
+§Deadlines say what they are for). A fetch that returns a title, an empty shell or a "no results"
+state has read nothing: open the page in the browser pane before writing anything from it.
+
 **A 404 is not proof either** (AGENTS.md link hygiene). The tool reports a bare 404 as
 `DEAD_UNCONFIRMED` and refuses to archive it; confirm in a real browser first (§Browser pass),
 then record it with `--browser dead`, or pass `--trust-404` to accept every bare 404 at once.

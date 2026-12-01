@@ -152,7 +152,9 @@ before generating; `python engine/tools/link_check.py --apply` re-validates ever
 `skill_match`, and retires the dead ones. Details and measurements: `engine/docs/LINK_HEALTH.md`.
 - A link an automated fetch refuses (404/ECONNREFUSED) is *unverified, not dead* — confirm in a
   real browser (the built-in browser pane, or any real browser tool: `engine/docs/LINK_HEALTH.md`
-  §Browser pass).
+  §Browser pass). **The same holds for any page, not only job ads, when the fetch returns only a
+  title, an empty shell or a "no results" state**: that is a script-rendered page the fetch could
+  not read, never the page's real content. Open it in a real browser before writing anything from it.
 - **HTTP 200 is not proof a posting is live.** LinkedIn's `ad-library/job/detail/<id>` returns 200
   for expired jobs: check LinkedIn against the canonical `linkedin.com/jobs/view/<id>` page and
   store *that* form in `url:`.
@@ -171,6 +173,21 @@ before generating; `python engine/tools/link_check.py --apply` re-validates ever
   window far shorter than `stale_days`. Undo the set, skip a run (`--keep-stale`) or disable the
   exemption (`--verified-days -1`): `engine/docs/LINK_HEALTH.md`; the case:
   `engine/docs/decisions.md` §Age retirement.
+
+**Deadlines say what they are for** — for any item with a date (competition, challenge, grant,
+PhD call, programme, event), never write a bare "deadline" or "register by":
+- **Name every date by what it closes**: registration · submission/upload · targets or brief
+  released · shortlist · results. A competition's last day is usually the *submission* deadline, so
+  the work must be done before it, not started after it.
+- **Take the schedule from the organiser's own page**, not a listing that repeats it (university
+  news, aggregators, newsletters drop dates). If the organiser's page will not render to a fetch,
+  open it in a real browser (rule above) before recording any date.
+- **Silence is not a fact.** Never write "not announced", "not yet named" or "no deadline" from a
+  page that does not mention it. Write *"not found on <source>, <date>"*, and check the organiser's
+  page.
+- **The task ends at the work, not the sign-up.** A to-do for a competition carries the submission
+  date and the work it needs, not only the registration step.
+Why: `engine/docs/decisions.md` §Deadlines say what they are for.
 
 **Grades** — extract precisely from transcripts; never round or paraphrase.
 

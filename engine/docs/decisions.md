@@ -697,6 +697,27 @@ produce that verdict for LinkedIn since 2026-08-16); and the window is far short
 `stale_days` (14 vs 45), so a lead verified once at collection still ages out on schedule.
 `--verified-days -1` restores the pre-2026-11-18 behaviour for one run.
 
+### Deadlines say what they are for (2026-12-01)
+
+*Rule: AGENTS.md §Link & status hygiene (title-only fetch) and §Deadlines say what they are for.*
+
+**The case.** A wet-lab-validated protein design competition was logged on 2026-11-11 as "register
+by 2026-11-30". The date came from a university news listing, which said only that registration
+closes on 30 November. The organiser's own site had the full schedule: targets released 2026-11-01,
+registration **and sequence upload** both closing 2026-11-30. A fetch of that site returned only its
+title; the note recorded that and nobody opened it in a browser. The listing's silence on targets was
+then written down twice as "targets not yet named". The organiser query that would have asked when
+targets came out lost that question when it was shortened. Registration was done on 2026-11-28 and
+the to-do ended there, so the user planned to start the design work on 2026-12-01, the day after the
+upload closed. The entry, the best free route to wet-lab-tested designs at the time, was lost.
+
+**Four failures, four rules.** (1) A title-only fetch was treated as a page read: the
+"unverified, open in a browser" rule covered only job-ad links, so it now covers any page. (2) A
+secondary listing stood in for the organiser: schedules now come from the organiser's page. (3)
+Silence was recorded as fact: absence is now written as "not found on <source>, <date>". (4) A bare
+"deadline" was read as the start: every date now names what it closes, and a competition to-do ends
+at the submission, not the sign-up.
+
 ### The model for `/search-*` is provisional (2026-08-09)
 
 *Rule: AGENTS.md §Commands. The full data: §Model and effort above.*
