@@ -112,8 +112,24 @@ Read the target `.md` file. Extract:
 - **Language Patterns** section: both lists (identity & culture, technical keywords)
 - **Notes** section: any manual additions
 
-Also load:
-- `user/profile/background.md` — personal facts, education details
+Also load — **every source, not just the record** (Step 1b connects them):
+- **The organisation.** The record's `org_profile:` names its file in
+  `user/workspace/organizations/{companies,research_groups}/`: mission, programmes, people, stack,
+  how it talks about itself. For a seat inside a larger programme, read both the group and the
+  programme. If the profile is thin or its last dated line is over three months old, open the
+  org's own pages (about, mission, news, the group page) in the built-in browser and add a dated
+  line to the org profile with what is new.
+- **The contact person and the history.** Match the ad's contact, and anyone else at the org, to
+  `user/workspace/contacts/` (by name, and by the files' `org_profile:`). Read each file in full:
+  what was said and promised, what they asked for, advice given, what was already sent. Also read
+  earlier `user/workspace/applications/` folders for this org: never repeat a sentence they have
+  already read, and keep facts consistent with what was sent. Use only the contact files, never
+  the raw mail in `user/secrets/` (AGENTS.md: refer to secrets by name only). No file = no prior
+  contact; say so in the brief.
+- `user/profile/preferences.md` §Direction, §Motivation, §PhD or industry — why the user wants
+  this kind of seat, in their own terms. The letter's "why" comes from here, never from a template.
+- `user/profile/background.md` — personal facts, education details, the self-directed projects,
+  and §Handling notes (facts that must not appear, or only in a set form)
 - `user/profile/competencies.md` — verify every skill claim against tier levels and key
   tools before writing any competency bullet; this is the authoritative source
 - `user/profile/soft_skills.md` — select 3–5 bullets for the CV using the
@@ -136,11 +152,42 @@ Also load:
     what the letter must cover) over the template's defaults.
   - A conflict between ad and record is settled by the ad, after the Step 0 write-back.
 
+### Step 1b — Connect the sources: the application brief
+
+**The goal of every file this skill writes is an interview.** The assessor reads for one question:
+*should we talk to this person?* The brief answers it once, from all the sources above; the CV and
+both letters then carry the same answer. Write it before any CV or letter text, as
+`user/workspace/applications/[OrgSlug]_[YYYY-MM]/Brief_[OrgSlug].md` (internal, short bullets; it
+doubles as interview prep). Every line names its source file; a claim with no source is dropped.
+
+- **Their need** — the three duties or qualifications the ad weights most, in the ad's own words,
+  and the org's mission or programme in one line they would recognise as theirs.
+- **Proof** — for each need, the user's strongest evidence (project, paper, role, competency),
+  with its level from the Requirements map and one number or concrete result where one exists.
+- **Bridge** — the shared history from the contact files: who, when, what they said, asked for or
+  advised, what was promised, and the one fact worth echoing. Advice they gave is followed
+  visibly. Or: *no prior contact*.
+- **Why this seat** — one line joining this seat to the user's direction and motivation
+  (`preferences.md`), specific enough that it would not fit another org.
+- **Gaps** — required items at a low level. Each gets its forward move: what the user would learn
+  first and the closest evidence. Never hidden, never apologised for, never inflated.
+- **Hook** — the one sentence the assessor should remember: the reason to interview.
+- **Must use / must avoid** — the ad's key terms the CV and letters must carry; handling notes and
+  facts already sent that constrain the wording.
+
+Print a short form of the brief with the Step 2 plan. Then:
+- **CV:** subtitle, profile paragraph and competency order lead with the proof for the top needs.
+- **Both letters:** open from the bridge or the mission, answer each need with its proof, frame
+  gaps by the forward move, and end on the hook. Same brief, same facts; Style A and B differ in
+  structure only.
+- **Voice:** all of it in the user's style (`user/profile/writing/writing_style.md` and the Style A
+  voice directives). A strong brief never licenses a claim the sources do not hold.
+
 ---
 
 ### Step 2 — Plan the CV modifications
 
-Decide the following before touching any file. State the plan in a brief summary
+Decide the following before touching any file, from the Step 1b brief. State the plan in a brief summary
 printed to the user before generating (e.g. "Subtitle: X · Profile: new · Competencies:
 structural first · Experience variant: general · [optional entry]: included").
 
@@ -296,8 +343,8 @@ Preservation rules — these lines must never be changed:
 > **The voice directives in `cover_letter_style_A.md` and the Writing Style Guide govern both
 > styles.** Only structure and emphasis differ.
 
-Write a new cover letter as a LaTeX file, using the **Cover Letter LaTeX Template** below and the
-**Writing Style Guide**.
+Write a new cover letter as a LaTeX file, from the **Step 1b brief**, using the **Cover Letter LaTeX
+Template** below and the **Writing Style Guide**.
 
 **Read `user/profile/writing/cover_letter_style_A.md` and follow it.** It holds the user's voice
 directives (authoritative: they override any conflicting rule in this skill), the paragraph
@@ -489,6 +536,7 @@ Modifications:
   Removable  → [line] [kept/dropped] ([one-line reason])
 
 Live ad      → Ad_[OrgSlug]_YYYY-MM-DD.txt · [matches record / changes: …]
+Brief        → Brief_[OrgSlug].md · hook: [one line] · bridge: [contact + date / none]
 Output:
   CV          → user/workspace/applications/[OrgSlug]_[YYYY-MM]/CV_[Name]_[OrgSlug].pdf
   Letter A    → user/workspace/applications/[OrgSlug]_[YYYY-MM]/CoverLetter_[Name]_[OrgSlug]_A.pdf (+ .txt)
@@ -579,6 +627,10 @@ letter's framing exactly as for a position. Extract:
 - **Key People** — use the PI / named contact as the cover-letter addressee
 - treat the org's stated direction (Summary + technical keywords) as the *implicit*
   requirements to mirror
+
+**Step 1b — the brief still comes first.** *Their need* comes from the org's stated direction and
+programmes (Summary, Why Relevant, its own pages) instead of an ad; *Bridge* matters more here,
+since a cold letter lands on prior contact or on nothing.
 
 **Step 2 — planning differences.**
 - **Subtitle:** there is no ad title to mirror, so use the user's own target framing for
