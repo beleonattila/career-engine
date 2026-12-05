@@ -70,7 +70,26 @@ Before doing any work, confirm the posting is still applyable.
    - **Confirmed removed** → **stop. Do not generate.** Tell the user the posting is gone,
      set `url_status: dead`; apply the status-discipline rule (expired only if deadline is
      strictly past or posting removed) and close it.
-3. Skip Step 0 only for the **unsolicited** path (company/group profile — no single posting).
+3. **Read the live ad — the link check is also the first read.** When the posting is live, take its
+   full text from the page you just opened (`get_page_text` in the built-in browser pane; a page
+   that returns only a title or an empty shell is unread, not empty — AGENTS.md *Link & status
+   hygiene*). Workday: the text the user pasted. Then:
+   - **Save a copy** as `user/workspace/applications/[OrgSlug]_[YYYY-MM]/Ad_[OrgSlug]_YYYY-MM-DD.txt`
+     (create the folder now; URL and read date on the first line). The letter and CV are written against this copy, so it shows later what
+     the ad said on the day.
+   - **Compare** it with the record and its `source_file`: title, deadline, start date, duties,
+     qualifications (required vs preferred), contact person, what the application must contain
+     (files, format, page limits, referees), sibling postings on the page.
+   - **Write back what changed**: frontmatter facts that moved (`deadline`, contact) are updated;
+     one dated Notes line lists the differences ("live ad 2026-12-05: deadline 15→12 Dec; adds
+     'experience with GROMACS'"), or says the ad matches. An ad duty or qualification with no row
+     in the record's **Requirements map** gets a row (level and evidence from
+     `user/profile/competencies.md`, never guessed). Scores stay; if a change could move them,
+     tell the user and leave rescoring to `/inbox`.
+   - **Stop and ask** if the ad changed what the seat is (new title, new field, other group), or if
+     the application package needs something the user has not given (a referee, a transcript, a
+     research statement).
+4. Skip Step 0 only for the **unsolicited** path (company/group profile — no single posting).
 
 ### Step 1 — Parse the position profile
 
@@ -107,7 +126,15 @@ Also load:
 - `user/profile/cv_template/publications.md` — use the **Selection Guide** table to decide which
   publications to include for this target type.
   Copy author strings and DOIs exactly from this file. Never invent or paraphrase citations.
-- If it is a position then read the source text file for the verbatim text of the job ad. (look for the "source_file" section in the .md file of the position)
+- **The job ad itself, word for word** — positions only. Use the live-ad copy saved in Step 0
+  (`Ad_[OrgSlug]_YYYY-MM-DD.txt`); the record's `source_file` only when the live page could not be
+  read. The record is a summary and can miss things; the ad is what the assessor reads. So:
+  - Every duty and required qualification in the ad is answered somewhere — in the letter, or at
+    its level in the CV (Requirements map). None is skipped because the record left it out.
+  - Use the ad's own words for its duties and tools where they are true of the user (ATS and
+    assessors both match on them), and the ad's application rules (page limits, file list,
+    what the letter must cover) over the template's defaults.
+  - A conflict between ad and record is settled by the ad, after the Step 0 write-back.
 
 ---
 
@@ -461,6 +488,7 @@ Modifications:
   Order      → [industry/academic]
   Removable  → [line] [kept/dropped] ([one-line reason])
 
+Live ad      → Ad_[OrgSlug]_YYYY-MM-DD.txt · [matches record / changes: …]
 Output:
   CV          → user/workspace/applications/[OrgSlug]_[YYYY-MM]/CV_[Name]_[OrgSlug].pdf
   Letter A    → user/workspace/applications/[OrgSlug]_[YYYY-MM]/CoverLetter_[Name]_[OrgSlug]_A.pdf (+ .txt)
