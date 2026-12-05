@@ -24,7 +24,7 @@ angle and fit; this skill applies the writing rules and the LaTeX template. Not 
 
 | Input | Source | Application kind |
 |---|---|---|
-| **Position profile** (`user/workspace/positions/open/*.md`, has `role_title` + `skill_match` + Key Requirements) | solicited | apply to a specific advertised role |
+| **Position profile** (`user/workspace/positions/open/*.md`, has `role_title` + `skill_match` + Requirements map, or Key Requirements before 2026-12-05) | solicited | apply to a specific advertised role |
 | **Company / group profile** (`user/workspace/organizations/companies/*.md` or `user/workspace/organizations/research_groups/*.md`, no `role_title`) | **unsolicited** | speculative application / cold outreach to an org or lab |
 
 The workflow below is the solicited path; **Unsolicited path** near the end says what changes.
@@ -87,7 +87,9 @@ Read the target `.md` file. Extract:
   Before framing a gap in the letter, check `user/profile/competencies.md` and
   `user/profile/background.md` for evidence added since. A gap that has closed is a strength to
   state, and the profile gets a dated History line saying so (rescoring stays with `/inbox`).
-- **Key Requirements** section: full list
+- **Requirements map** section (records before 2026-12-05: **Key Requirements**): every duty and
+  qualification with the user's level and evidence. Write each claim at the level the map gives,
+  never higher; an assessor who asks for levels per skill gets them from here
 - **Language Patterns** section: both lists (identity & culture, technical keywords)
 - **Notes** section: any manual additions
 
@@ -541,7 +543,7 @@ from what the profile *does* contain. Everything else (writing rules, LaTeX temp
 compile, report) is unchanged.
 
 **Step 1 — parse differently.** There is no `role_title`, `level_fit`, `deadline`, or
-**Key Requirements**, but the org's `skill_match` (scored from its stated stack) sizes the
+**Requirements map**, but the org's `skill_match` (scored from its stated stack) sizes the
 letter's framing exactly as for a position. Extract:
 - frontmatter: `name`, `type`, `location`, `prestige_tier`, `domain_fit`, `skill_match`, `url`
 - **Summary** and **Why Relevant** — these define the angle

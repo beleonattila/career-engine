@@ -28,6 +28,15 @@ an org may carry them or not, and nothing else writes them. `domain_fit_own` /
 `domain_fit_floor` / `domain_fit_floor_from` (`org_floor.py`); `method_roles_seen` /
 `last_method_role` (`method_sightings.py --apply`, from `logs/method_sightings.tsv`).
 
+**Body sections are not versioned.** `schema_version` covers the frontmatter and the layout. A new
+body section is written by `/inbox` from then on and backfilled when a record is next re-scored;
+it bumps nothing and needs no migration (a migration cannot write it: it needs the ad and a
+judgement). Older records stay valid without it.
+
+| Section | Since | Records | Replaces |
+|---|---|---|---|
+| `## Requirements map` (one row per ad duty and qualification: kind, side, ad phrase, level, evidence) and the optional `**Sibling postings:**` line under `## Role` | 2026-12-05 | positions, PhD calls | `## Key Requirements` |
+
 ## Where new records come from
 
 The templates in `engine/skills/inbox-eval.md` §Handlers (companies, groups, positions / PhD) and

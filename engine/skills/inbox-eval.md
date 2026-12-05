@@ -465,6 +465,8 @@ refresh. Inbox is the **authority** on merging.
      `domain_fit_own` / `domain_fit_floor` / `domain_fit_floor_from` before writing — Step 5's
      `org_floor.py` restores the floor.
    - Append newly found roles to `open_positions`; never drop existing ones.
+   - A position with `## Key Requirements` and no `## Requirements map` (written before
+     2026-12-05): build the map from the ad, then delete the old list — its items become rows.
    - `schema_version` is the record *format* (`engine/tools/schema.py` `SCHEMA_VERSION`; the
      templates below write the current one), separate from `scoring:`. If an existing file's stamp
      is missing or older, run `python engine/tools/schema.py --apply` before merging — never edit
@@ -650,7 +652,8 @@ schema_version: 3
 ---
 
 ## Role
-[2–3 sentences]
+[2–3 sentences: what the seat is for. Duties go in the Requirements map, not here]
+**Sibling postings:** [title] — [[slug]] | not in vault · …   ← only when the ad page lists related openings; else omit the line
 
 ## Fit Assessment
 **Domain fit:** [N]/100 — band [A–E] ([why]); [check] ✓/✗ ([the stated fact]) · … → [units] units
@@ -659,6 +662,7 @@ schema_version: 3
 **Matched strengths:** [bullets — each traceable to user/profile/competencies.md / user/profile/soft_skills.md]
 **Gaps:** [bullets]
 **Recommended angle:** [one sentence]
+- [contact match, 0–2 bullets: ad term ↔ what the named contact's group said it needs (contact file + date)]
 
 ## Logistics & Salary
 **Work arrangement:** [...] · [city, country]
@@ -670,8 +674,12 @@ schema_version: 3
 **Tier:** [tier]
 **Key signals:** [bullets]
 
-## Key Requirements
-- [bullets]
+## Requirements map
+| Kind | Side | Ad phrase | Level | Evidence |
+|---|---|---|---|---|
+| duty | comp | "[ad's words, short]" | independently | [evidence name] |
+| must | wet | "[…]" | under supervision | [evidence name] |
+| nice | other | "[…]" | not yet | none |
 
 ## Language Patterns
 **Identity & culture:** 1. word ×N — "phrase"
@@ -680,6 +688,42 @@ schema_version: 3
 ## Notes
 <!-- manual -->
 ```
+
+**`## Requirements map` — one row per ad item, nothing merged, nothing dropped.** It is the
+writing source for `/cv`, and the form some assessors ask for outright ("state your degree of
+expertise in each skill in the advert"). It replaces the old `## Key Requirements` list: the
+*Ad phrase* column carries that list, so do not write both.
+- **Every responsibility is a row** (`Kind: duty`), not only the qualifications. Duties are the
+  ones that get lost when squeezed into Role: teaching and supervision, public engagement or
+  outreach, and the ad's central method ideas in its own words (e.g. "learn from diverse
+  measurements via shared latent representations"). If the ad states it, it gets a row.
+- **Every qualification is a row**: `must` (mandatory) or `nice` (preferred / an advantage).
+- **Side:** `comp` (computational) · `wet` (experimental, bench) · `other` (teaching, outreach,
+  language, degree, mobility). Cover both `comp` and `wet` rows whenever the ad has both.
+- **Ad phrase:** the ad's own words, cut short, in quotes. One idea per row — split an "and" list.
+- **Level**, from the evidence, not from hope:
+  `independently` (the user did it and owned it — own project, thesis, paper, job) ·
+  `under supervision` (did it hands-on, someone else directed it) ·
+  `exposed to only` (coursework, a demo, watched it done) · `not yet`.
+  A competency tier is a hint, not the answer: a Tier 3 skill can still be `independently` for one
+  narrow task. Never round up.
+- **Evidence:** the evidence name as `user/profile/competencies.md` / `soft_skills.md` /
+  `background.md` gives it (project, paper, job, course). `none` when there is none — that row is a
+  Gap, and the Gaps bullets must agree with the map.
+- Keep rows short; a long ad gives a long table, which is fine. Merging rows is not.
+
+**`Sibling postings:` — who the seat would work with.** When the ad text (or the posting page,
+when you open it) lists related openings in the same programme, call or group, write one line:
+each title, then `[[slug]]` if it is already in the vault (glob `user/workspace/positions/` and
+`user/workspace/inbox/`) or `not in vault`. Do not collect or score them here; a sibling worth
+having goes through `/search-positions` or a manual drop. No sibling list on the page → omit the line.
+
+**Contact match — read the contact file before writing Recommended angle.** If the ad names a
+contact (PI, hiring manager) and `user/workspace/contacts/` has a file for that person, read it.
+Add **at most two** bullets under Recommended angle, each pairing an ad term with something that
+person or group said it needs, and naming the file and the date it was said (e.g. `ad: "<term>" ↔
+<contact file>, <date>: "<what they said they need>"`). No file, or no real match → no bullets.
+Never put what a contact said into the scores; it informs the angle only.
 
 **`org_profile:` — leave it blank almost always.** The position→profile link is automatic
 (`dedup_check.py`'s alias table and org-token rules). `/dashboard` uses it to date the last CV sent
